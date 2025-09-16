@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Shopping List</title>
+    <style>
+        body{
+            background-image: url("bg.jpg");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            color: whitesmoke;
+            padding: 10em;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-style: italic;
+        }
+        h1{
+            font-size: xxx-large;
+        }
+        button{
+            padding: 5px;
+            border: none;
+            border-radius: 10px;
+            color: whitesmoke;
+            width: 10em;
+            height: 2.5em;
+            font-size: large;
+            background-color: orange;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        label{
+            font-size: x-large;
+        }
+        input{
+            padding: 5px;
+            border: none;
+            border-radius: 15px;
+            color: black;
+            width: 25em;
+            height: 2em;
+            text-align: center;
+            font-style: oblique;
+            font-family: monospace;
+            outline: 2px solid rgb(161, 129, 87);
+        }
+        
+        span{
+            padding: 20px;
+            font-size: x-large;
+        }
+        #mainDiv{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            border-radius: 30px;
+            background-color: rgb(141, 98, 42);
+        }
+        div{
+            padding: 10px;
+            text-align: center;
+        }
+        #orderedListDiv{
+            border: none;
+            border-radius: 30px;
+            background-color: rgb(161, 129, 87);
+            width: 25em;
+        }
+    </style>
+</head>
+<body>
+    <div id="outerDiv">
+        <div id="mainDiv">
+
+            <div>
+                <h1 id="shoppingList">SHOPPING LIST</h1>
+            </div>
+            <div>
+                <label for="">Enter An Item: </label>
+            </div>
+            <div>
+                <input type="text" name="" id="textField" placeholder="Enter Shopping Item">
+            </div>
+            <div>
+                <button type="submit" id="button">Add Item</button>
+            </div>
+            <div id="orderedListDiv">
+                <ol id="orderedList"></ol>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+
+        const mainDiv = document.querySelector("#mainDiv");
+        const textField = document.querySelector("#textField");
+        const button = document.querySelector("#button");
+        const unorderedList = document.querySelector("#orderedList");
+
+        function addItem(){
+
+            let itemValue = textField.value;
+            let listElement = document.createElement("li");
+            let spanElement = document.createElement("span");
+            let buttonElement = document.createElement("button");
+
+            listElement.appendChild(spanElement);
+            listElement.appendChild(buttonElement);
+            listElement.style.padding = "10px";
+            spanElement.textContent = itemValue.toUpperCase();
+            buttonElement.textContent = "Delete";
+
+            //textField.textContent.toUpperCase();
+
+            unorderedList.appendChild(listElement);
+
+            /* function deleteItem() {
+                unorderedList.removeChild(listElement);
+            } */
+
+            buttonElement.addEventListener("click", function() {
+                unorderedList.removeChild(listElement);
+                textField.focus();
+            });
+
+            textField.value = "";
+            textField.focus();
+        }
+
+        button.addEventListener("click", addItem);
+        
+    </script>
+</body>
+</html>
